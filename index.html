@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE3GameExplorer — UE3 / UDK 资产解析与单 LOD 模型工作台</title>
+  <meta name="description" content="UE3GameExplorer 官方发布与下载页：面向 UE3 / UDK 资产解析、Direct3D 11 实时预览、批量导出与枪神纪单 LOD 模型封装的轻量单文件桌面工具。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo"><span class="logo-mark">U3</span><span>UE3GameExplorer</span></div>
+      <nav class="nav-links">
+        <a href="#download">下载发布</a>
+        <a href="#features">功能特性</a>
+        <a href="#preview">界面预览</a>
+        <a href="#methodology">核心论证</a>
+        <a href="#notice">使用声明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="download">
+      <div class="container">
+        <div class="pill">Windows x64 单文件绿色版 · Direct3D 11 硬件渲染 · 零框架运行库部署</div>
+        <h1>UE3GameExplorer</h1>
+        <p class="subtitle">
+          面向 Unreal Engine 3 / UDK（涵盖标准 UDK、TPS v815 等变体）的轻量化桌面资源工作台，提供包结构解析、硬件 3D 预览、资产导出以及单 LOD 模型重封装与贴图内联方案。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/Suzuki-night/UE3TPSGameExplorer/releases/latest" target="_blank" rel="noopener">前往 Releases 下载最新版</a>
+          <a class="btn" href="#methodology">阅读核心技术论证</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>v2.0.3</strong><span>当前发布版本</span></div>
+          <div class="metric"><strong>~2.3 MB</strong><span>单文件绿色可执行体</span></div>
+          <div class="metric"><strong>Direct3D 11</strong><span>原生硬件 3D 视口</span></div>
+          <div class="metric"><strong>Win10 / Win11</strong><span>x64 开箱即用</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>功能特性</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="tag blue">资源浏览</span>
+            <h3>包结构索引与属性检视</h3>
+            <p>快速解析名称表、导入/导出表及跨包引用关系，支持 UE3 标记属性树状查看、脚本反编译预览与关键词实时检索。</p>
+          </article>
+          <article class="card">
+            <span class="tag purple">实时渲染</span>
+            <h3>硬件 3D 视口与贴图预览</h3>
+            <p>内置原生 Direct3D 11 渲染视口，支持静态网格与骨骼网格实时预览、漫反射贴图采样、骨骼层级叠加显示及线框切换。</p>
+          </article>
+          <article class="card">
+            <span class="tag green">资产导出</span>
+            <h3>标准格式无损提取</h3>
+            <p>支持主流 3D 格式（glTF / GLB）网格与骨骼动画导出、BC1–BC7 压缩纹理块解码导出以及原子化安全写入。</p>
+          </article>
+          <article class="card">
+            <span class="tag amber">枪神纪专属</span>
+            <h3>清单 · 人物拼接 · 单 LOD 改模</h3>
+            <p>提供道具清单检索导出、人物变体部件自动装配预览，以及单 LOD 模型替换、跨骨架重定向、TFC 贴图强制内联与配置适配。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="preview">
+      <div class="container">
+        <h2>界面预览</h2>
+        <p class="section-desc">一体化暗黑工作台界面，无需额外安装运行环境，单文件双击即可启动。</p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="assets/home-preview.png" alt="UE3GameExplorer 启动台">
+            <figcaption>启动台：快速切换资源浏览、清单解析、人物拼接与单 LOD 模型改模工作台</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/explorer-preview.png" alt="UE3GameExplorer 资源浏览器与 3D 视口">
+            <figcaption>资源浏览器：导出项检索、原生 Direct3D 11 硬件视口与 UE3 属性检查器</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/meshmod-preview.png" alt="UE3GameExplorer 单 LOD 模型改模工作台">
+            <figcaption>模型改模工作台：外部模型导入、尺寸自动对齐、TFC 贴图内联与配置适配</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="methodology">
+      <div class="container">
+        <h2>核心技术论证</h2>
+        <p class="section-desc">以下总结本工具在包格式解析、单 LOD 网格封装与轻量部署架构上的核心工程论证与验证结论（不包含具体实现代码）。</p>
+        <div class="layers">
+          <div class="layer">
+            <strong>1. 包体尾部与零残余字节校验</strong>
+            <span>通过对大量实机 v815 静态网格与骨骼网格样本的逐字节解析审计，确认非必要编辑器冗余段（高阶 LOD、编辑器原始三角块、线框索引等）可在保持引擎反序列化完全一致的前提下安全剔除，并经写后重读回环验证残余字节为 0。</span>
+          </div>
+          <div class="layer">
+            <strong>2. 单 LOD 精简封装与跨骨架重定向</strong>
+            <span>仅封装 LOD0 可显著降低替换包体积与客户端显存开销；导入外部通用模型时结合尺寸/脚底基准自动对齐、三层骨架名称映射与空间近邻兜底策略，并保留目标包原始材质槽引用关系。</span>
+          </div>
+          <div class="layer">
+            <strong>3. TFC 外部流送贴图强制内联策略</strong>
+            <span>客户端高分辨率贴图默认依赖外部 TFC 纹理缓存按偏移流送加载；在改模回写阶段将受影响贴图的各层 Mipmap 完整解析并强制改写为包体内联存储，消除外部缓存偏移失效导致的贴图模糊或缺失问题。</span>
+          </div>
+          <div class="layer">
+            <strong>4. 加密配置回环一致性保障</strong>
+            <span>针对客户端高度依赖加密配置文件声明加载路径的机制，所有配置修改均在回写前自动创建备份，并在重加密落盘后执行即时解密比对验证，确保字节流完整可逆。</span>
+          </div>
+          <div class="layer">
+            <strong>5. 零外置依赖单文件架构与原生硬件视口</strong>
+            <span>界面交互层与原生 Direct3D 11 渲染子视口分离协作：核心解析与 3D 渲染完全由原生本地代码直驱，界面资源静态内嵌于可执行文件内部，运行目录零外置界面文件、零第三方大型运行库 DLL 负担。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="notice">
+      <div class="container">
+        <div class="notice-box">
+          <h3>下载与合规声明</h3>
+          <p>
+            本页面仅用于工具发布下载与技术原理说明，<strong>不提供</strong>任何游戏客户端文件、游戏内置资源包、贴图/模型版权素材或第三方闭源组件。软件完全免费，仅供格式研究与个人学习交流，严禁任何形式的倒卖、二次打包收费或侵犯第三方合法权益的用途。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>UE3GameExplorer · v2.0.3</span>
+      <span><a href="https://github.com/Suzuki-night/UE3TPSGameExplorer/releases" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">GitHub Releases 发布主页</a> · 仅作技术论证与版本分发</span>
+    </div>
+  </footer>
+</body>
+</html>
